@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS demo_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, credits INTEGER NOT NULL DEFAULT 1000 CHECK (credits >= 0), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS demo_ledger (id TEXT PRIMARY KEY, session_id TEXT NOT NULL, amount INTEGER NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(session_id) REFERENCES demo_sessions(id));
+CREATE TABLE IF NOT EXISTS game_catalog (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'demo_only');
+INSERT OR IGNORE INTO game_catalog (id,name,category) VALUES ('kavora-slots-demo','KAVORA Slots Demo','slots'),('kavora-sports-hub','Sports Hub Preview','sports');
